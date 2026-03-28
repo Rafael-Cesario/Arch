@@ -1,0 +1,81 @@
+{
+        "layer": "top",
+        "position": "bottom",
+        "height": 30,
+        "margin": "0",
+        "modules-left": [
+                "custom/powermenu",
+                "custom/group",
+                "hyprland/workspaces"
+        ],
+        "modules-center": [],
+        "modules-right": ["tray", "network", "pulseaudio", "clock"],
+
+        "reload_style_on_change": true,
+
+        "tray": {
+                "icon-size": 15,
+                "spacing": 10
+        },
+        
+        "clock": {
+                "format": "{:%H:%M}",
+                "format-alt": "{:%A - %d/%m/%Y - %H:%M}",
+                "tooltip": false
+        },
+
+        "hyprland/workspaces": {
+                "show-special": true,
+                "format": "{icon}",
+                "format-icons": {
+                        "1_spotify": "",
+                        "2_alarm": "󰀠"
+                },
+                "persistent-workspaces": {
+                        "HDMI-A-1": [1], // workspace 1 shown on DP-3
+                        "DP-1": [8] // workspaces 2 and 3 shown on DP-1
+                }
+        },
+
+        "network": {
+                "interface": "lo",
+                "format": "",
+                "format-disconnected": "", //An empty format will hide the module.
+                "tooltip-format": "Connected",
+                "tooltip-format-disconnected": "Disconnected"
+        },
+
+        "pulseaudio": {
+                "format": "{icon} {volume}%",
+                "format-muted": "",
+                "format-icons": {
+                        "default": ["", ""]
+                },
+                "scroll-step": 5,
+                "on-click": "pavucontrol",
+
+                "states": {
+                        "muted": 0,
+                        "normal": 50,
+                        "extreme": 100
+                }
+        },
+
+        "custom/powermenu": {
+                "format": "󰣇",
+                "on-click": "/home/rafael/.scripts/globalMenu.sh",
+                "tooltip": false
+        },
+
+        "custom/group": {
+                "exec": "/home/rafael/.config/hypr/scripts/waybarGroup.sh",
+                "on-click": "/home/rafael/.config/hypr/scripts/changeWorkspaceGroup.sh",
+                "return-type": "json",
+                "signal": 5,
+                "format": "{icon}",
+                "format-icons": {
+                        "1": "いち",
+                        "2": "に"
+                }
+        }
+}
